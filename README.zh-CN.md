@@ -4,9 +4,9 @@
 
 一款原生、轻量的 macOS HTTP/HTTPS 抓包调试工具，打开即用：自动识别每个请求来自哪个 App，一键解密 HTTPS 并还原压缩正文，WebSocket 消息、重写规则、断点调试、SOCKS5 入口和 VPN 代理链都内置在同一个窗口里，并支持接入主流大模型的 AI 分析（检查错误请求、上传内容中的截图等隐私数据）。
 
-[![下载 ProxyDog for macOS](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-ProxyDog%201.0.2%20for%20macOS-2ea44f?logo=apple&logoColor=white)](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.2.zip)
+[![下载 ProxyDog for macOS](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-ProxyDog%201.0.3%20for%20macOS-2ea44f?logo=apple&logoColor=white)](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.3.zip)
 
-也可以下载 [DMG 磁盘映像](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.2.dmg)。
+也可以下载 [DMG 磁盘映像](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.3.dmg)。
 
 ## 功能
 
@@ -328,6 +328,11 @@ defaults write com.proxydog.app app.onboardingCompleted -bool true
 - 关闭系统代理时直接关闭代理开关，不会恢复开启前的原有代理配置。
 
 ## 版本
+
+v1.0.3
+
+- 通用二进制：同一个安装包在 Apple Silicon 与 Intel Mac 上都能原生运行。
+- 发布包按两种架构构建，其它无改动。
 
 v1.0.2
 

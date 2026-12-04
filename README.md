@@ -4,9 +4,9 @@
 
 A native, lightweight HTTP/HTTPS debugging proxy for macOS that works out of the box: see which app each request came from, decrypt HTTPS with one click and read the decoded body, inspect WebSocket messages, rewrite traffic, pause requests with breakpoints, route through SOCKS5 or an existing VPN proxy, and analyze the current traffic with mainstream LLM providers (failed requests, uploaded screenshots and other privacy leaks) — all in one window.
 
-[![Download ProxyDog for macOS](https://img.shields.io/badge/Download-ProxyDog%201.0.2%20for%20macOS-2ea44f?logo=apple&logoColor=white)](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.2.zip)
+[![Download ProxyDog for macOS](https://img.shields.io/badge/Download-ProxyDog%201.0.3%20for%20macOS-2ea44f?logo=apple&logoColor=white)](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.3.zip)
 
-Also available as a [DMG disk image](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.2.dmg).
+Also available as a [DMG disk image](https://github.com/welefen/ProxyDog/raw/master/updates/ProxyDog-1.0.3.dmg).
 
 ## Features
 
@@ -330,6 +330,11 @@ defaults write com.proxydog.app app.onboardingCompleted -bool true
 - Turning off the system proxy simply disables it; the previous proxy configuration is not restored.
 
 ## Version
+
+v1.0.3
+
+- Universal binary: the same download now runs natively on Apple Silicon and Intel Macs.
+- Release artifacts are built for both architectures; no other changes.
 
 v1.0.2
 

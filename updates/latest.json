@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "downloadURL": "https://raw.githubusercontent.com/welefen/ProxyDog/master/updates/ProxyDog-1.0.2.zip",
-  "sha256": "774f6aab756cde80f9d4114de59239d5faa5c1499fccd9b8c0ca5b4aaa50e4a0",
-  "releaseNotes": "ProxyDog 1.0.2"
+  "version": "1.0.3",
+  "downloadURL": "https://raw.githubusercontent.com/welefen/ProxyDog/master/updates/ProxyDog-1.0.3.zip",
+  "sha256": "a7dec6380d31a12ac4c5519bf582280b872604795c03080aac5d87ad9e87d4f4",
+  "releaseNotes": "ProxyDog 1.0.3"
 }
