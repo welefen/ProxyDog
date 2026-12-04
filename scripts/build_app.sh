@@ -4,12 +4,50 @@ set -euo pipefail
 source "$(cd "$(dirname "$0")" && pwd)/env.sh"
 
 cd "$ROOT"
+
+# Build a universal binary so the same app runs on Apple Silicon and Intel Macs.
+# Set PROXYDOG_NATIVE_ONLY=1 to build just this machine's slice (faster iteration).
+NATIVE_ONLY="${PROXYDOG_NATIVE_ONLY:-0}"
+HOST_ARCH="$(uname -m)"
+INTEL_TRIPLE="x86_64-apple-macosx14.0"
+ARM_TRIPLE="arm64-apple-macosx14.0"
+
+bin_path() {
+  "$SWIFT_BIN" build "${PD_FLAGS[@]}" -c release --product ProxyDog "$@" --show-bin-path 2>/dev/null | tail -1
+}
+
+# Build the cross slice first: the last build wins the `.build/release` symlink, so
+# the native build comes last and leaves the usual layout intact.
+CROSS_TRIPLE=""
+[[ "$HOST_ARCH" == "arm64" ]] && CROSS_TRIPLE="$INTEL_TRIPLE"
+[[ "$HOST_ARCH" == "x86_64" ]] && CROSS_TRIPLE="$ARM_TRIPLE"
+
+CROSS_EXECUTABLE=""
+if [[ "$NATIVE_ONLY" != "1" && -n "$CROSS_TRIPLE" ]]; then
+  if "$SWIFT_BIN" build "${PD_FLAGS[@]}" -c release --product ProxyDog --triple "$CROSS_TRIPLE" >/dev/null 2>&1; then
+    CROSS_EXECUTABLE="$(bin_path --triple "$CROSS_TRIPLE")/ProxyDog"
+    [[ -f "$CROSS_EXECUTABLE" ]] || CROSS_EXECUTABLE=""
+  fi
+  [[ -n "$CROSS_EXECUTABLE" ]] || echo "warning: $CROSS_TRIPLE slice build failed, shipping a $HOST_ARCH-only binary"
+fi
+
 "$SWIFT_BIN" build "${PD_FLAGS[@]}" -c release --product ProxyDog
+EXECUTABLE="$(bin_path)/ProxyDog"
+
+if [[ -n "$CROSS_EXECUTABLE" && -f "$CROSS_EXECUTABLE" ]]; then
+  UNIVERSAL="$ROOT/.build/ProxyDog-universal"
+  if /usr/bin/lipo -create "$EXECUTABLE" "$CROSS_EXECUTABLE" -output "$UNIVERSAL"; then
+    EXECUTABLE="$UNIVERSAL"
+    echo "Universal binary: $(/usr/bin/lipo -archs "$EXECUTABLE")"
+  else
+    echo "warning: lipo failed, shipping a $HOST_ARCH-only binary"
+  fi
+fi
 
 APP="$ROOT/build/ProxyDog.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$ROOT/.build/release/ProxyDog" "$APP/Contents/MacOS/ProxyDog"
+cp "$EXECUTABLE" "$APP/Contents/MacOS/ProxyDog"
 cp "$ROOT/Support/Info.plist" "$APP/Contents/Info.plist"
 # Merge Localizable.strings fragments per language into the bundle.
 LOCSRC="$ROOT/Resources/Localization"

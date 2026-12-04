@@ -60,13 +60,14 @@ WebSocket 消息：101 握手、双向消息列表、载荷（文本/JSON/二进
 
 ## 环境要求
 
-- macOS 14 或更高版本
+- macOS 14 或更高版本，Apple Silicon 与 Intel 机型均可（发布包为通用二进制）
 - Xcode Command Line Tools（`xcode-select --install`），Swift 5.9+；不需要安装完整 Xcode
 
 ## 构建与运行
 
 ```bash
 # 构建可双击运行的 ProxyDog.app（输出到 build/ProxyDog.app）
+# 发布构建为通用二进制（arm64 + x86_64）；本地快速迭代可设 PROXYDOG_NATIVE_ONLY=1 只编译当前架构。
 ./scripts/build_app.sh
 
 # 构建并启动

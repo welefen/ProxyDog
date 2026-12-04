@@ -64,13 +64,14 @@ The UI ships with English and Simplified Chinese, following the system language 
 
 ## Requirements
 
-- macOS 14 or newer
+- macOS 14 or newer, on Apple Silicon or Intel (release builds ship a universal binary)
 - Xcode Command Line Tools (`xcode-select --install`), Swift 5.9+; a full Xcode installation is not required
 
 ## Build and run
 
 ```bash
 # Build a double-clickable ProxyDog.app (output: build/ProxyDog.app)
+# Release builds are universal (arm64 + x86_64); set PROXYDOG_NATIVE_ONLY=1 for a faster single-arch build.
 ./scripts/build_app.sh
 
 # Build and launch
